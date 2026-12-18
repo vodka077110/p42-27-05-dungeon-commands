@@ -3,6 +3,8 @@
 
 public static class Actions
 {
+    public const int RestHeal = 2;              // сколько здоровья восстанавливает отдых (команда rest)
+
     // Шаг на соседнюю клетку: dx и dy — на сколько меняются x и y (например, шаг вправо — dx = 1, dy = 0).
     //   — в стену пройти нельзя;
     //   — если на клетке живой монстр, игрок не идёт, а бьёт его;
@@ -94,5 +96,13 @@ public static class Actions
             return "Торговца здесь нет. Он стоит на клетке $.";
 
         return game.Shop.Buy(player, number);
+    }
+
+    // Отдых: игрок восстанавливает RestHeal HP, но не больше максимума (это делает Player.Heal).
+    public static string Rest(Game game)
+    {
+        Player player = game.Player;
+        player.Heal(RestHeal);
+        return "Вы отдохнули. Здоровье: " + player.Health + ".";
     }
 }
