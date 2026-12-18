@@ -162,7 +162,7 @@ y = 9   ##########
 | Задача | Какие файлы изменили | Что добавили: класс, метод, свойство, строка |
 |---|---|---|
 | 1. Команда rest | `Actions.cs`, `Game.cs`, `Commands.cs` | `Actions`: константа `RestHeal = 2` и метод `Rest(game)` — лечит игрока через `Player.Heal` (он не даёт подняться выше 20) и возвращает «Вы отдохнули. Здоровье: N.». `Game.Execute`: строка `case "rest"` рядом с `use` и `buy` — команда тратит ход, после неё бьют монстры. `Commands.Help`: добавлено `rest — отдохнуть (+2 HP)` |
-| 2. Команда monsters | | |
+| 2. Команда monsters | `Renderer.cs`, `Game.cs`, `Commands.cs` | `Renderer`: метод `MonstersText(game)` (сделан как `ShopText`) — цикл по `game.Monsters`, убитых пропускает (как `Game.MonstersTurn`), склеивает «Имя (x, y) N HP» через `; `; если живых нет — «Монстров не осталось.». `Game.Execute`: строка `case "monsters"` рядом с `i` и `shop` — сразу `return`, поэтому ход не тратится. `Commands.Help`: добавлено `monsters — живые монстры` |
 | 3. Команда sell N | | |
 
 ## Как выполнить

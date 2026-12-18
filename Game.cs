@@ -48,6 +48,7 @@ public class Game
 
             case "i": return Renderer.BagText(Player);
             case "shop": return Renderer.ShopText(Shop);
+            case "monsters": return Renderer.MonstersText(this);
             case "help": return Commands.Help;
             default: return "Неизвестная команда. Введите help.";
         }
