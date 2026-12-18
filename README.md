@@ -163,7 +163,7 @@ y = 9   ##########
 |---|---|---|
 | 1. Команда rest | `Actions.cs`, `Game.cs`, `Commands.cs` | `Actions`: константа `RestHeal = 2` и метод `Rest(game)` — лечит игрока через `Player.Heal` (он не даёт подняться выше 20) и возвращает «Вы отдохнули. Здоровье: N.». `Game.Execute`: строка `case "rest"` рядом с `use` и `buy` — команда тратит ход, после неё бьют монстры. `Commands.Help`: добавлено `rest — отдохнуть (+2 HP)` |
 | 2. Команда monsters | `Renderer.cs`, `Game.cs`, `Commands.cs` | `Renderer`: метод `MonstersText(game)` (сделан как `ShopText`) — цикл по `game.Monsters`, убитых пропускает (как `Game.MonstersTurn`), склеивает «Имя (x, y) N HP» через `; `; если живых нет — «Монстров не осталось.». `Game.Execute`: строка `case "monsters"` рядом с `i` и `shop` — сразу `return`, поэтому ход не тратится. `Commands.Help`: добавлено `monsters — живые монстры` |
-| 3. Команда sell N | | |
+| 3. Команда sell N | `Shop.cs`, `Actions.cs`, `Game.cs`, `Commands.cs` | `Shop`: метод `Sell(player, number)` (рядом с `Buy`) — берёт предмет из сумки по номеру (как `UseItem`), ключ не продаёт («Ключ продать нельзя.»), иначе убирает предмет из сумки и даёт игроку `item.Price / 2` золота (деление целых округляет вниз). `Actions`: метод `Sell(game, number)` (как `Buy`) — продавать можно только на клетке `$`. `Game.Execute`: строка `case "sell"` — тратит ход, как `buy`. `Commands.Help`: добавлено `sell N — продать предмет номер N за полцены` |
 
 ## Как выполнить
 
